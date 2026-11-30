@@ -7,16 +7,18 @@ The project has two tasks, which are combined into one final program with a mode
 - **Task 1:** measures the **frequency and duty cycle** of one signal and shows whether it is above or below a threshold.
 - **Task 2:** measures **three signals**, finds the **two highest frequencies**, calculates their **difference** and drives a square-wave output.
 
-🎥 **Video demonstration:** [Watch on Google Drive](PASTE_YOUR_GOOGLE_DRIVE_LINK_HERE)
-📄 **Full report:** [Project_Report.pdf](Project_Report.pdf)
+🎥 **Video demonstration:** [Watch on Google Drive](https://drive.google.com/file/d/1mZSqIWr-LLhTMWXEBcUKlqnQwl7hf8vT/view?usp=sharing)
+📄 **Full report:** [B1_G4.docx](B1_G4.docx) (Word document; click **Download** / **View raw** to open)
 
 ---
 
-## Hardware demonstration
+## Circuit diagrams (Proteus)
 
-| Demonstration 1 | Demonstration 2 |
+| Combined system with switches, LEDs and oscilloscope | 8051 driven by Arduino Uno PWM signals |
 |:---:|:---:|
-| ![Demonstration 1](demo1.png) | ![Demonstration 2](demo2.png) |
+| ![Proteus schematic: combined system](img%201.png) | ![Proteus schematic: Arduino input](img%202.png) |
+
+These schematics are from the simulation stage. The pin assignments used in the final hardware code are listed under [Pin connections](#pin-connections-final-version-task-3).
 
 ---
 
@@ -106,15 +108,15 @@ In the stand-alone Task 1 program, RW is on **P2.1** and the HIGHER/LOWER output
 
 | File | Description |
 |---|---|
-| `task1_frequency_duty_meter.asm` | Task 1 on its own: frequency, duty cycle, HIGHER/LOWER, range output on P1.5 |
-| `task2_frequency_difference.asm` | Task 2 on its own: three-signal comparison, difference and square-wave output |
-| `task3_combined_mode_switch.asm` | **Final version:** Task 1 and Task 2 selected by the switch, with status LEDs |
-| `Project_Report.pdf` | Full report: objectives, circuit diagrams, Proteus simulations, working principle, flowcharts and code |
-| `demo1.png`, `demo2.png` | Photos of the hardware demonstration |
+| `TASK-1.txt` | Task 1 on its own: frequency, duty cycle, HIGHER/LOWER, range output on P1.5 |
+| `TASK-2.txt` | Task 2 on its own: three-signal comparison, difference and square-wave output |
+| `TASK-3.txt` | **Final version:** Task 1 and Task 2 selected by the switch, with status LEDs |
+| `B1_G4.docx` | Full report: objectives, circuit diagrams, Proteus simulations, working principle, flowcharts and code |
+| `img 1.png`, `img 2.png` | Proteus circuit schematics |
 
 ## How to run
 
-1. **Assemble** the `.asm` file with **Keil µVision** (A51) or another 8051 assembler to produce a `.hex` file.
+1. **Assemble** the code. Save the `TASK-x.txt` file as `.asm`, then build it with **Keil µVision** (A51) or another 8051 assembler to produce a `.hex` file.
 2. **Flash** the `.hex` file to the 8051 board, or load it into the AT89C51 in **Proteus** for simulation.
 3. **Connect the signals:** Arduino PWM pins 9, 10 and 11 to P2.3, P2.4 and P2.5, with a common GND.
 4. **Power on.** For the combined version, use the switch on P2.6 to change between Task 1 and Task 2.
